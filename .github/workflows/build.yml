@@ -1,0 +1,38 @@
+name: Build Next.js Standalone
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Pack standalone (self-contained)
+        run: |
+          rm -rf deploy
+          mkdir -p deploy/standalone
+          cp -R .next/standalone/* deploy/standalone/
+          mkdir -p deploy/standalone/.next
+          cp -R .next/static deploy/standalone/.next/static
+          cp -R public deploy/standalone/public
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipn-standalone
+          path: deploy/standalone
