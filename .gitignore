@@ -44,3 +44,8 @@ next-env.d.ts
 tmp/
 stderr.log
 *.log
+
+# Logs & runtime
+tmp/
+stderr.log
+*.log
