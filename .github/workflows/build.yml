@@ -3,10 +3,12 @@ name: Build Next.js Standalone
 on:
   push:
     branches: ["main"]
+  workflow_dispatch: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,10 +28,20 @@ jobs:
         run: |
           rm -rf deploy
           mkdir -p deploy/standalone
-          cp -R .next/standalone/* deploy/standalone/
-          mkdir -p deploy/standalone/.next
-          cp -R .next/static deploy/standalone/.next/static
-          cp -R public deploy/standalone/public
+
+          if [ -d ".next/standalone" ]; then
+            cp -R .next/standalone/* deploy/standalone/
+            mkdir -p deploy/standalone/.next
+            cp -R .next/static deploy/standalone/.next/static
+            cp -R public deploy/standalone/public
+            echo "Packed standalone ✅"
+          else
+            echo "ERROR: .next/standalone not found."
+            echo "Fix: set output: \"standalone\" in next.config.ts"
+            echo "---- .next contents ----"
+            ls -la .next || true
+            exit 1
+          fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
