@@ -13,7 +13,7 @@ type LeaderRow = {
 type MemberRow = {
   team_id: string;
   role: string;
-  students: { first_name: string; last_name: string } | null;
+  students: { first_name: string; last_name: string }[]; // <- array
 };
 
 const CLASSROOMS = ["11A", "11B", "11C", "11D", "11E"] as const;
@@ -32,7 +32,8 @@ export default function PublicoClient({
     const map = new Map<string, { role: string; name: string }[]>();
     for (const m of members) {
       if (!m.team_id) continue;
-      const name = m.students ? `${m.students.first_name} ${m.students.last_name}` : "—";
+      const s = m.students?.[0];
+      const name = s ? `${s.first_name} ${s.last_name}` : "—";
       const arr = map.get(m.team_id) ?? [];
       arr.push({ role: m.role, name });
       map.set(m.team_id, arr);

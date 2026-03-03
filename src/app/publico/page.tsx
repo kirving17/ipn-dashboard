@@ -14,7 +14,7 @@ type LeaderRow = {
 type MemberRow = {
   team_id: string;
   role: string;
-  students: { first_name: string; last_name: string } | null;
+  students: { first_name: string; last_name: string }[]; // <- viene como array
 };
 
 function supabaseServer() {
@@ -36,17 +36,13 @@ export default async function PublicoPage() {
     .select("team_id, role, students(first_name,last_name)")
     .eq("is_active", true);
 
-  if (lbErr) {
-    return <div style={{ padding: 24 }}>Error leaderboard: {lbErr.message}</div>;
-  }
-  if (memErr) {
-    return <div style={{ padding: 24 }}>Error miembros: {memErr.message}</div>;
-  }
+  if (lbErr) return <div style={{ padding: 24 }}>Error leaderboard: {lbErr.message}</div>;
+  if (memErr) return <div style={{ padding: 24 }}>Error miembros: {memErr.message}</div>;
 
   return (
     <PublicoClient
       leaderboard={(leaderboard ?? []) as LeaderRow[]}
-      members={(members ?? []) as MemberRow[]}
+      members={(members ?? []) as unknown as MemberRow[]}
     />
   );
 }
