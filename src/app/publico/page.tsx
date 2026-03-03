@@ -1,21 +1,7 @@
-import PublicoClient from "./publico-client";
+﻿import PublicoClient from "./publico-client";
 import { createClient } from "@supabase/supabase-js";
 
 export const dynamic = "force-dynamic";
-
-type LeaderRow = {
-  team_id: string;
-  team_name: string;
-  username: string;
-  classroom: string;
-  total_points: number;
-};
-
-type MemberRow = {
-  team_id: string;
-  role: string;
-  students: { first_name: string; last_name: string }[]; // <- viene como array
-};
 
 function supabaseServer() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -41,8 +27,8 @@ export default async function PublicoPage() {
 
   return (
     <PublicoClient
-      leaderboard={(leaderboard ?? []) as LeaderRow[]}
-      members={(members ?? []) as unknown as MemberRow[]}
+      leaderboard={(leaderboard ?? []) as any}
+      members={(members ?? []) as any}
     />
   );
 }
