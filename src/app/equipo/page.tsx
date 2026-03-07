@@ -1,1 +1,1 @@
-﻿export default function Page(){return <div>Equipo OK</div>}
+﻿export default function Page(){return <main>Equipo OK</main>}
