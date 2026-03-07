@@ -1,1 +1,5 @@
-﻿export default function Page(){return <main>Admin OK</main>}
+﻿import AdminClient from "./admin-client";
+export const dynamic = "force-dynamic";
+export default function AdminPage() {
+  return <AdminClient />;
+}

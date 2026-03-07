@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 
@@ -13,7 +13,7 @@ type LeaderRow = {
 type MemberRow = {
   team_id: string;
   role: string;
-  students: { first_name: string; last_name: string }[]; // <- array
+  students: { first_name: string; last_name: string }[];
 };
 
 const CLASSROOMS = ["11A", "11B", "11C", "11D", "11E"] as const;
@@ -51,30 +51,55 @@ export default function PublicoClient({
   const openMembers = openTeamId ? byTeam.get(openTeamId) ?? [] : [];
 
   return (
-    <main className="min-h-screen bg-zinc-50">
-      <header className="sticky top-0 border-b bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+      {/* HEADER OSCURO */}
+      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
           <div className="leading-tight">
-            <div className="text-sm text-zinc-500">Instituto Panamá Norte</div>
-            <h1 className="text-lg font-semibold text-zinc-900">
+            <div className="text-sm text-zinc-400">Instituto Panamá Norte</div>
+            <h1 className="text-lg font-semibold text-zinc-100">
               Liga de Física — Dashboard público
             </h1>
           </div>
-          <div className="text-sm text-zinc-600">
-            Equipos activos:{" "}
-            <span className="font-semibold text-zinc-900">{leaderboard.length}</span>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/login"
+              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm hover:bg-zinc-800"
+            >
+              Login equipo
+            </a>
+            <a
+              href="/registro"
+              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm hover:bg-zinc-800"
+            >
+              Registrar equipo
+            </a>
+            <a
+              href="/admin"
+              className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm hover:bg-zinc-800"
+            >
+              Admin
+            </a>
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-6xl px-4 pb-3">
+          <div className="text-xs text-zinc-500">
+            Equipos activos: <span className="text-zinc-200 font-semibold">{leaderboard.length}</span>
           </div>
         </div>
       </header>
 
+      {/* CONTENIDO */}
       <section className="mx-auto max-w-6xl px-4 py-6">
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setTab("GLOBAL")}
             className={`rounded-xl border px-3 py-2 text-sm ${
               tab === "GLOBAL"
-                ? "bg-zinc-900 text-white border-zinc-900"
-                : "bg-white hover:bg-zinc-50"
+                ? "bg-white text-zinc-900 border-white"
+                : "border-zinc-800 bg-zinc-900 hover:bg-zinc-800"
             }`}
           >
             Global
@@ -86,8 +111,8 @@ export default function PublicoClient({
               onClick={() => setTab(c)}
               className={`rounded-xl border px-3 py-2 text-sm ${
                 tab === c
-                  ? "bg-zinc-900 text-white border-zinc-900"
-                  : "bg-white hover:bg-zinc-50"
+                  ? "bg-white text-zinc-900 border-white"
+                  : "border-zinc-800 bg-zinc-900 hover:bg-zinc-800"
               }`}
             >
               {c}
@@ -95,9 +120,9 @@ export default function PublicoClient({
           ))}
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-2xl border bg-white">
+        <div className="mt-4 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
           <table className="w-full text-sm">
-            <thead className="bg-zinc-50 text-zinc-600">
+            <thead className="bg-zinc-950 text-zinc-300">
               <tr>
                 <th className="px-4 py-3 text-left">#</th>
                 <th className="px-4 py-3 text-left">Equipo</th>
@@ -107,19 +132,19 @@ export default function PublicoClient({
             </thead>
             <tbody>
               {rows.map((r, idx) => (
-                <tr key={r.team_id} className="border-t hover:bg-zinc-50">
+                <tr key={r.team_id} className="border-t border-zinc-800 hover:bg-zinc-800/40">
                   <td className="px-4 py-3">{idx + 1}</td>
                   <td className="px-4 py-3">
                     <button
                       onClick={() => setOpenTeamId(r.team_id)}
-                      className="font-semibold text-zinc-900 hover:underline"
+                      className="font-semibold text-zinc-100 hover:underline"
                     >
                       {r.team_name}
                     </button>
-                    <div className="text-xs text-zinc-500">Usuario: {r.username}</div>
+                    <div className="text-xs text-zinc-400">Usuario: {r.username}</div>
                   </td>
-                  <td className="px-4 py-3">{r.classroom}</td>
-                  <td className="px-4 py-3 text-right font-semibold">{r.total_points}</td>
+                  <td className="px-4 py-3 text-zinc-200">{r.classroom}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-zinc-100">{r.total_points}</td>
                 </tr>
               ))}
               {rows.length === 0 && (
@@ -134,33 +159,34 @@ export default function PublicoClient({
         </div>
       </section>
 
+      {/* MODAL */}
       {openTeamId && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white shadow-xl border">
-            <div className="flex items-start justify-between gap-4 p-4 border-b">
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4">
+          <div className="w-full max-w-lg rounded-2xl bg-zinc-950 shadow-xl border border-zinc-800">
+            <div className="flex items-start justify-between gap-4 p-4 border-b border-zinc-800">
               <div>
-                <div className="text-sm text-zinc-500">{openTeam?.classroom}</div>
-                <div className="text-lg font-semibold text-zinc-900">{openTeam?.team_name}</div>
-                <div className="text-xs text-zinc-500">Usuario equipo: {openTeam?.username}</div>
+                <div className="text-sm text-zinc-400">{openTeam?.classroom}</div>
+                <div className="text-lg font-semibold text-zinc-100">{openTeam?.team_name}</div>
+                <div className="text-xs text-zinc-400">Usuario equipo: {openTeam?.username}</div>
               </div>
               <button
                 onClick={() => setOpenTeamId(null)}
-                className="rounded-xl border px-3 py-2 text-sm hover:bg-zinc-50"
+                className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm hover:bg-zinc-800"
               >
                 Cerrar
               </button>
             </div>
 
             <div className="p-4">
-              <div className="text-sm font-semibold text-zinc-900">Integrantes y roles</div>
-              <div className="mt-2 space-y-2">
+              <div className="text-sm font-semibold text-zinc-100">Integrantes y roles</div>
+              <div className="mt-3 space-y-2">
                 {openMembers.map((m, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between rounded-xl border bg-zinc-50 px-3 py-2"
+                    className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2"
                   >
-                    <div className="text-zinc-900">{m.name}</div>
-                    <div className="text-xs font-semibold text-zinc-700">{m.role}</div>
+                    <div className="text-zinc-100">{m.name}</div>
+                    <div className="text-xs font-semibold text-zinc-300">{m.role}</div>
                   </div>
                 ))}
                 {openMembers.length === 0 && (
